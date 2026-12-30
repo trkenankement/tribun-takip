@@ -4,8 +4,6 @@
 
 **Takımınızın maçları telefonunuzdaki takvimde, her gün kendiliğinden güncel.**
 
-> Abonelik bağlantıları, GitHub Pages yayını etkinleştirildiğinde kullanılabilir.
-
 [Web sitesi](https://trkenankement.github.io/tribun-takip/) · [Nasıl abone olunur?](#nasıl-abone-olunur) · [Kapsam](#kapsam) · [Sık sorulanlar](#sık-sorulanlar)
 
 [![Update calendars](https://github.com/trkenankement/tribun-takip/actions/workflows/update-calendars.yml/badge.svg)](https://github.com/trkenankement/tribun-takip/actions/workflows/update-calendars.yml)
@@ -15,41 +13,20 @@
 
 ## Abone ol
 
-<div align="center">
+| Kulüp | 📅 Tümü | ⚽ Futbol | 🏀 Basketbol |
+|:---|:---:|:---:|:---:|
+| ⚫⚪ **[Beşiktaş](https://trkenankement.github.io/tribun-takip/besiktas/)** | [Tüm maçlar](https://trkenankement.github.io/tribun-takip/besiktas/#all) | [Futbol](https://trkenankement.github.io/tribun-takip/besiktas/#football) | [Basketbol](https://trkenankement.github.io/tribun-takip/besiktas/#basketball) |
+| 🟡🔵 **[Fenerbahçe](https://trkenankement.github.io/tribun-takip/fenerbahce/)** | [Tüm maçlar](https://trkenankement.github.io/tribun-takip/fenerbahce/#all) | [Futbol](https://trkenankement.github.io/tribun-takip/fenerbahce/#football) | [Basketbol](https://trkenankement.github.io/tribun-takip/fenerbahce/#basketball) |
+| 🟡🔴 **[Galatasaray](https://trkenankement.github.io/tribun-takip/galatasaray/)** | [Tüm maçlar](https://trkenankement.github.io/tribun-takip/galatasaray/#all) | [Futbol](https://trkenankement.github.io/tribun-takip/galatasaray/#football) | [Basketbol](https://trkenankement.github.io/tribun-takip/galatasaray/#basketball) |
 
-<table>
-<tr><th>📅 Tüm maçlar</th><th>⚽ Futbol</th><th>🏀 Basketbol</th></tr>
-<tr><th colspan="3" align="center">⚫⚪ <a href="https://trkenankement.github.io/tribun-takip/besiktas/">Beşiktaş</a></th></tr>
-<tr>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takip/besiktas/#all"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Beşiktaş Tüm maçlar: abone ol" height="26"></a></td>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takip/besiktas/#football"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Beşiktaş Futbol: abone ol" height="26"></a></td>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takip/besiktas/#basketball"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Beşiktaş Basketbol: abone ol" height="26"></a></td>
-</tr>
-<tr><th colspan="3" align="center">🟡🔵 <a href="https://trkenankement.github.io/tribun-takip/fenerbahce/">Fenerbahçe</a></th></tr>
-<tr>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takip/fenerbahce/#all"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Fenerbahçe Tüm maçlar: abone ol" height="26"></a></td>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takip/fenerbahce/#football"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Fenerbahçe Futbol: abone ol" height="26"></a></td>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takip/fenerbahce/#basketball"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Fenerbahçe Basketbol: abone ol" height="26"></a></td>
-</tr>
-<tr><th colspan="3" align="center">🟡🔴 <a href="https://trkenankement.github.io/tribun-takip/galatasaray/">Galatasaray</a></th></tr>
-<tr>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takip/galatasaray/#all"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Galatasaray Tüm maçlar: abone ol" height="26"></a></td>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takip/galatasaray/#football"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Galatasaray Futbol: abone ol" height="26"></a></td>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takip/galatasaray/#basketball"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Galatasaray Basketbol: abone ol" height="26"></a></td>
-</tr>
-</table>
-
-</div>
-
-Bir kez abone olmanız yeterli. Yeni maçlar, saat değişiklikleri ve sonuçlar takviminize kendiliğinden gelir.
-"Tüm maçlar" futbol ve basketbolu birlikte içerir, bu yüzden tek bir sütun seçmeniz yeter.
+**Tüm maçlar** futbol ve basketbolu birlikte içerir. Bir kez abone olmanız yeterlidir; takvim otomatik güncellenir.
 
 ## Nasıl abone olunur?
 
 | Cihaz | Yapmanız gereken |
 | :--- | :--- |
-| **iPhone, iPad, Mac** | **Abone ol**'a dokunun, açılan sayfada **Apple Takvim'e ekle**'yi seçin. |
-| **Android** | **Abone ol**'a dokunun, açılan sayfada **Google Takvim'e ekle**'yi seçin. |
+| **iPhone, iPad, Mac** | Yukarıdan takviminizi seçin, açılan sayfada **Apple Takvim'e ekle**'yi seçin. |
+| **Android** | Yukarıdan takviminizi seçin, açılan sayfada **Google Takvim'e ekle**'yi seçin. |
 | **Outlook ve diğerleri** | Aşağıdaki adreslerden birini takvim uygulamanızda "URL ile abone ol" seçeneğine yapıştırın. |
 
 <details>
@@ -85,8 +62,7 @@ Takım sayfasındaki `.ics indir` bağlantısı maçları yalnızca bir kez ekle
 | **Fenerbahçe** | Süper Lig, Türkiye Kupası, Süper Kupa, UEFA kupaları | Süper Lig, kupalar, EuroLeague/EuroCup |
 | **Galatasaray** | Süper Lig, Türkiye Kupası, Süper Kupa, UEFA kupaları | Süper Lig, kupalar (FIBA Avrupa maçları yok) |
 
-Yalnızca erkek A takımların maçları yer alır. Takvim günde dört kez yenilenir: gece, sabah, öğlen ve
-akşam. Pazartesi gecesi bütün sezon baştan taranır. GitHub çalışmaları birkaç saat geç başlatabilir.
+Erkek A takımlarının maçları günde dört kez güncellenir. Pazartesi günü tüm sezon kontrol edilir.
 
 ## Sık sorulanlar
 
@@ -116,11 +92,9 @@ Yeni abonelik çalıştığında eski aboneliği kaldırarak aynı maçların ik
 <details>
 <summary><strong>Basketbol verisi nereden geliyor?</strong></summary>
 
-TBF sitesi Aralık 2026'dan beri GitHub sunucularından gelen istekleri reddediyor. Bu yüzden Basketbol Süper Ligi'nin
-saatleri ve sonuçları resmî yayıncı beIN SPORTS'tan okunuyor. TBF yeniden açılırsa takvim kendiliğinden ona döner.
+Basketbol Süper Ligi fikstürü öncelikle TBF'den, erişilemediğinde resmî yayıncı beIN SPORTS'tan alınır.
 
-Türkiye Kupası gibi basketbol kupalarının böyle bir yedeği yok. TBF okunamadığı sürece yeni kupa maçları eklenemez;
-takım sayfasında ne zamandan beri yenilenemedikleri yazar.
+Basketbol kupa maçları TBF erişimine bağlıdır. Güncelleme yapılamazsa takım sayfasında kaynak uyarısı gösterilir.
 
 </details>
 
@@ -160,7 +134,7 @@ python -m scripts.update_site
 Süper Kupa yarı finalleri gibi bazı kupa maçları okunan kaynaklarda listelenmez. Bunlar `ek-maclar.json` dosyasına
 yazılır ve ilgili takımın takvimine girer:
 
-| Alan | Örnek | |
+| Alan | Örnek | Açıklama |
 | :--- | :--- | :--- |
 | `kimlik` | `super-kupa-2026-final` | Maça özel, sonradan değiştirilmez. |
 | `spor` | `futbol` | `futbol` ya da `basketbol` |
