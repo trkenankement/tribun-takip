@@ -17,6 +17,8 @@ from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
 from packaging.version import Version
 
+from club_calendar import __version__
+
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / "requirements-lock.txt"
 PYPROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
@@ -84,3 +86,9 @@ def test_installed_locked_packages_need_nothing_outside_the_lock():
             assert requirement.specifier.contains(lock[dependency][0], prereleases=True), f"{name}: {requirement}"
     if not checked:
         pytest.skip("lock'taki sürümlerden hiçbiri bu ortamda kurulu değil")
+
+
+def test_calendar_version_uses_year_and_sequence():
+    """Paket ve uygulama aynı YIL.SIRA sürümünü kullanır."""
+    assert PYPROJECT["project"]["version"] == __version__
+    assert re.fullmatch(r"20[0-9]{2}\.[1-9][0-9]*", __version__)

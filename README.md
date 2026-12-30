@@ -135,6 +135,8 @@ yayında kalır; diğer takımlar yenilenmeye devam eder. Son kontrol 36 saati g
 
 ## Geliştirme
 
+**Sürümleme:** `YIL.SIRA` biçimi kullanılır (`2026.1`, `2026.2`, `2026.3`; yeni yılda `2027.1`). Sıra her yayımlanan sürümde bir artar ve yıl değiştiğinde 1'den başlar. Otomatik takvim verisi güncellemeleri sürüm numarasını değiştirmez.
+
 `main` yayındaki sürümdür ve takvim güncellemeleri doğrudan oraya işlenir. Değişiklikler `dev` dalında hazırlanır,
 testlerden geçince `main` dalına alınır.
 

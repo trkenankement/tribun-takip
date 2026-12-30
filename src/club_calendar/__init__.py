@@ -1,3 +1,3 @@
-"""Bir kulübün erkek futbol ve basketbol maç takvimi (kulüp profiliyle çalışır)."""
+"""Tribün Takip: erkek futbol ve basketbol maç takvimleri."""
 
-__version__ = "1.0.0"
+__version__ = "2026.1"
