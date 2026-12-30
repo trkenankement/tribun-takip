@@ -1,0 +1,71 @@
+{
+  "besiktas": [
+    {
+      "source": "tff",
+      "source_id": "317791",
+      "sport": "football",
+      "competition": "Trendyol Süper Lig",
+      "uid": "e1705287d917ba4dd8d76e1e@besiktas-calendar"
+    },
+    {
+      "source": "tff",
+      "source_id": "317795",
+      "sport": "football",
+      "competition": "Trendyol Süper Lig",
+      "uid": "6bbc831c68f85f24f8d7868b@besiktas-calendar"
+    },
+    {
+      "source": "tff",
+      "source_id": "317809",
+      "sport": "football",
+      "competition": "Trendyol Süper Lig",
+      "uid": "fcb9dd98158347ac1a0f14d4@besiktas-calendar"
+    }
+  ],
+  "fenerbahce": [
+    {
+      "source": "tff",
+      "source_id": "317788",
+      "sport": "football",
+      "competition": "Trendyol Süper Lig",
+      "uid": "f55741f185722d50673a9aea@fenerbahce-calendar"
+    },
+    {
+      "source": "tff",
+      "source_id": "317799",
+      "sport": "football",
+      "competition": "Trendyol Süper Lig",
+      "uid": "78de827c16e4325600c5d430@fenerbahce-calendar"
+    },
+    {
+      "source": "tff",
+      "source_id": "317810",
+      "sport": "football",
+      "competition": "Trendyol Süper Lig",
+      "uid": "b9354a2f5430dde955a35698@fenerbahce-calendar"
+    }
+  ],
+  "galatasaray": [
+    {
+      "source": "tff",
+      "source_id": "317790",
+      "sport": "football",
+      "competition": "Trendyol Süper Lig",
+      "uid": "9924da1ba826989f8082ae1f@galatasaray-calendar"
+    },
+    {
+      "source": "tff",
+      "source_id": "317801",
+      "sport": "football",
+      "competition": "Trendyol Süper Lig",
+      "uid": "46744aa7097a809954221ede@galatasaray-calendar"
+    },
+    {
+      "source": "tff",
+      "source_id": "317808",
+      "sport": "football",
+      "competition": "Trendyol Süper Lig",
+      "uid": "bdc8371ca0f01650542cac91@galatasaray-calendar"
+    }
+  ]
+}

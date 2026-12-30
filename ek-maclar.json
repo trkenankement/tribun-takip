@@ -1,0 +1,28 @@
+[
+  {
+    "kimlik": "super-kupa-2026-yari-final-1",
+    "spor": "futbol",
+    "kupa": "Süper Kupa",
+    "tur": "Yarı Final",
+    "tarih": "2027-01-04",
+    "saat": "20:30",
+    "ev_sahibi": "Galatasaray",
+    "deplasman": "Tümosan Konyaspor",
+    "yer": "Yeni Adana Stadyumu, Adana",
+    "sonuc": "",
+    "baglanti": "https://www.tff.org/default.aspx?pageID=267&ftxtID=52255"
+  },
+  {
+    "kimlik": "super-kupa-2026-yari-final-2",
+    "spor": "futbol",
+    "kupa": "Süper Kupa",
+    "tur": "Yarı Final",
+    "tarih": "2027-01-05",
+    "saat": "20:30",
+    "ev_sahibi": "Trabzonspor",
+    "deplasman": "Fenerbahçe",
+    "yer": "Isonem Park Gürsel Aksel Spor ve Sağlıklı Yaşam Merkezi, İzmir",
+    "sonuc": "",
+    "baglanti": "https://www.tff.org/default.aspx?pageID=267&ftxtID=52254"
+  }
+]

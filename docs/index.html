@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-nPbkZ0FmEG0XUAlGQ6//P3nmDxetb7GOGj4TF9zJNA0='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111111">
+<title>Tribün Takvimi</title>
+<meta name="description" content="Beşiktaş, Fenerbahçe ve Galatasaray erkek futbol ve basketbol maçları için her gün otomatik güncellenen takvim abonelikleri.">
+<link rel="canonical" href="https://trkenankement.github.io/tribun-takvimi/">
+<meta property="og:url" content="https://trkenankement.github.io/tribun-takvimi/">
+<meta property="og:title" content="Tribün Takvimi">
+<meta property="og:description" content="Beşiktaş, Fenerbahçe ve Galatasaray erkek futbol ve basketbol maçları için her gün otomatik güncellenen takvim abonelikleri.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://trkenankement.github.io/tribun-takvimi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tribün Takvimi: Beşiktaş, Fenerbahçe ve Galatasaray">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%85%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--fg:#111;--muted:#666;--line:#e3e3e3;--card:#f7f7f7;--btn-bg:#111;--btn-fg:#fff;--warn:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e0e;--fg:#f2f2f2;--muted:#a0a0a0;--line:#2a2a2a;--card:#171717;--btn-bg:#f2f2f2;--btn-fg:#111;--warn:#ff8a80}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word;border-top:6px solid var(--btn-bg);box-shadow:inset 0 3px var(--accent-2);background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main,footer{max-width:760px;margin:0 auto;padding:32px 16px 0}
+footer{padding-bottom:48px;margin-top:1.5rem;border-top:1px solid var(--line)}
+details.howto{margin-top:1rem}
+details>summary{cursor:pointer;font-weight:600}
+h1{font-size:1.8rem;margin:0}
+.subtitle{margin:0 0 .8rem;color:var(--muted);font-weight:600}
+h2{font-size:1.15rem;margin:2rem 0 .6rem}
+h3{margin:0;font-size:1.05rem}
+h2.club{margin:0 0 .7rem;font-size:1.15rem}
+a{color:inherit}
+.feed{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;margin:12px 0;scroll-margin-top:12px}
+.feed .coverage{margin:.15rem 0 .8rem;color:var(--muted);font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:9px 14px;text-align:center;border-radius:10px;background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.badge{display:inline-block;margin-left:.4rem;padding:0 .5rem;border:1px solid currentColor;border-radius:999px;font-size:.75rem;font-weight:600;vertical-align:middle}
+details>summary{padding:10px 0}
+details.more{margin:.3rem 0 -10px}
+details.more>summary{font-weight:400;font-size:.9rem;color:var(--muted)}
+.alt{display:flex;flex-wrap:wrap;gap:0 1.1rem;margin:0;font-size:.95rem}
+.alt a,.alt button,a.dl{display:inline-flex;align-items:center;min-height:44px}
+button.link{border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.status{display:block;min-height:1.2em;font-size:.9rem;font-weight:600}
+[data-platform="android"] .for-apple,[data-platform="apple"] .for-google{display:none}
+ul.how{margin:.2rem 0 .6rem;padding-left:1.2rem}
+.how li{margin:.35rem 0}
+button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.btn:focus-visible{outline-color:var(--fg)}
+code{display:block;margin:.2rem 0 14px;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:.85rem;word-break:break-all}
+ul.matches{list-style:none;margin:0;padding:0}
+.matches li{padding:10px 0;border-bottom:1px solid var(--line)}
+.when{font-weight:600}
+.teams{font-size:1.05rem}
+.meta,.muted{color:var(--muted);font-size:.9rem}
+.warn{margin:1rem 0;padding:10px 12px;border:1px solid var(--warn);border-radius:10px;color:var(--warn);font-weight:600}
+.feed ul.matches{margin:0 0 .9rem}
+.feed .matches li:first-child{padding-top:0}
+nav{margin:0 0 .8rem;font-size:.9rem}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:600px){
+main,footer{padding:18px 16px 0}
+footer{padding-bottom:32px}
+nav{margin:-10px 0 0}
+h1{font-size:1.55rem;line-height:1.25}
+h2{margin:1.6rem 0 .5rem}
+.feed{padding:14px}
+.actions{display:grid;grid-template-columns:1fr;gap:8px}
+.actions.kinds{grid-template-columns:repeat(3,1fr)}
+.kinds .btn{padding:9px 4px;font-size:.92rem}
+.matches li{padding:12px 0}
+}
+:root{--btn-bg:#111111;--btn-fg:#FFFFFF;--accent-2:#888888}
+@media (prefers-color-scheme:dark){:root{--btn-bg:#F2F2F2;--btn-fg:#111111}}
+.btn.besiktas{background:#000000;color:#FFFFFF;border:1px solid #E30613}
+.btn.fenerbahce{background:#0B1F4B;color:#FFED00;border:1px solid #FFED00}
+.btn.galatasaray{background:#A90432;color:#FFFFFF;border:1px solid #FDB912}
+</style>
+</head>
+<body>
+<main>
+<h1>Tribün Takvimi</h1>
+<p class="subtitle">Resmî olmayan taraftar takvimi</p>
+<p>Takımınızı seçin, takvime bir kez abone olun. Yeni maçlar, saat değişiklikleri ve sonuçlar takviminize kendiliğinden gelir.</p>
+<p class="muted">Saatler Türkiye saatidir (TSİ).</p>
+<section class="feed"><h2 class="club"><a href="besiktas/">Beşiktaş</a></h2>
+<ul class="matches">
+<li><div class="when">30 Aralık Çarşamba · 22:00</div><div class="teams"><span aria-hidden="true">🏀</span> Bayern Münih - Beşiktaş</div><div class="meta">Basketbol · EuroLeague · 20. Hafta · SAP Garden, Münih</div></li>
+<li><div class="when">3 Ocak Pazar · 13:00</div><div class="teams"><span aria-hidden="true">🏀</span> Aliağa Petkim Spor - Beşiktaş</div><div class="meta">Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 14. Hafta · Enka Spor Salonu, İzmir</div></li>
+</ul><div class="actions kinds"><a class="btn besiktas" href="besiktas/#all" aria-label="Beşiktaş Tüm Maçlar">Tüm maçlar</a><a class="btn besiktas" href="besiktas/#football" aria-label="Beşiktaş Futbol Maçları">Futbol</a><a class="btn besiktas" href="besiktas/#basketball" aria-label="Beşiktaş Basketbol Maçları">Basketbol</a></div></section>
+<section class="feed"><h2 class="club"><a href="fenerbahce/">Fenerbahçe</a></h2>
+<ul class="matches">
+<li><div class="when">2 Ocak Cumartesi · 15:30</div><div class="teams"><span aria-hidden="true">🏀</span> Fenerbahçe - Galatasaray</div><div class="meta">Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 14. Hafta · Ülker Spor ve Etkinlik Salonu, İstanbul</div></li>
+<li><div class="when">5 Ocak Salı · 20:30</div><div class="teams"><span aria-hidden="true">⚽</span> Trabzonspor - Fenerbahçe</div><div class="meta">Futbol · Süper Kupa · Yarı Final · Isonem Park Gürsel Aksel Spor ve Sağlıklı Yaşam Merkezi, İzmir</div></li>
+</ul><div class="actions kinds"><a class="btn fenerbahce" href="fenerbahce/#all" aria-label="Fenerbahçe Tüm Maçlar">Tüm maçlar</a><a class="btn fenerbahce" href="fenerbahce/#football" aria-label="Fenerbahçe Futbol Maçları">Futbol</a><a class="btn fenerbahce" href="fenerbahce/#basketball" aria-label="Fenerbahçe Basketbol Maçları">Basketbol</a></div></section>
+<section class="feed"><h2 class="club"><a href="galatasaray/">Galatasaray</a></h2>
+<ul class="matches">
+<li><div class="when">2 Ocak Cumartesi · 15:30</div><div class="teams"><span aria-hidden="true">🏀</span> Fenerbahçe - Galatasaray</div><div class="meta">Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 14. Hafta · Ülker Spor ve Etkinlik Salonu, İstanbul</div></li>
+<li><div class="when">4 Ocak Pazartesi · 20:30</div><div class="teams"><span aria-hidden="true">⚽</span> Galatasaray - Tümosan Konyaspor</div><div class="meta">Futbol · Süper Kupa · Yarı Final · Yeni Adana Stadyumu, Adana</div></li>
+</ul><div class="actions kinds"><a class="btn galatasaray" href="galatasaray/#all" aria-label="Galatasaray Tüm Maçlar">Tüm maçlar</a><a class="btn galatasaray" href="galatasaray/#football" aria-label="Galatasaray Futbol Maçları">Futbol</a><a class="btn galatasaray" href="galatasaray/#basketball" aria-label="Galatasaray Basketbol Maçları">Basketbol</a></div></section>
+</main>
+<footer>
+<p class="muted">Bu site bağımsız bir taraftar projesidir; Beşiktaş, Fenerbahçe, Galatasaray, TFF, UEFA, EuroLeague, TBF ve beIN SPORTS ile resmî bir bağlantısı yoktur.</p>
+<p class="muted"><a href="https://github.com/trkenankement/tribun-takvimi" rel="noopener noreferrer">Kaynak kod (GitHub)</a></p>
+</footer>
+</body>
+</html>

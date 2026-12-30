@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-N/HScAHyK8BqPTzykNNYk5iKaT6RTyi7CmsdU4NZTQU='; style-src 'sha256-2o78Bt3ghKFjqNBWE7ozHv5zH6LusNd8KqDd6VA8gTc='; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#A90432">
+<title>Galatasaray Maç Takvimi</title>
+<meta name="description" content="Galatasaray erkek futbol ve basketbol maçları için her gün otomatik güncellenen takvim aboneliği.">
+<meta property="og:title" content="Galatasaray Maç Takvimi">
+<meta property="og:description" content="Galatasaray erkek futbol ve basketbol maçları için her gün otomatik güncellenen takvim aboneliği.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<link rel="canonical" href="https://trkenankement.github.io/tribun-takvimi/galatasaray/">
+<meta property="og:url" content="https://trkenankement.github.io/tribun-takvimi/galatasaray/">
+<meta property="og:image" content="https://trkenankement.github.io/tribun-takvimi/galatasaray/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Galatasaray Maç Takvimi: resmî olmayan taraftar takvimi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%85%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--fg:#111;--muted:#666;--line:#e3e3e3;--card:#f7f7f7;--btn-bg:#111;--btn-fg:#fff;--warn:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e0e;--fg:#f2f2f2;--muted:#a0a0a0;--line:#2a2a2a;--card:#171717;--btn-bg:#f2f2f2;--btn-fg:#111;--warn:#ff8a80}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word;border-top:6px solid var(--btn-bg);box-shadow:inset 0 3px var(--accent-2);background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main,footer{max-width:760px;margin:0 auto;padding:32px 16px 0}
+footer{padding-bottom:48px;margin-top:1.5rem;border-top:1px solid var(--line)}
+details.howto{margin-top:1rem}
+details>summary{cursor:pointer;font-weight:600}
+h1{font-size:1.8rem;margin:0}
+.subtitle{margin:0 0 .8rem;color:var(--muted);font-weight:600}
+h2{font-size:1.15rem;margin:2rem 0 .6rem}
+h3{margin:0;font-size:1.05rem}
+h2.club{margin:0 0 .7rem;font-size:1.15rem}
+a{color:inherit}
+.feed{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;margin:12px 0;scroll-margin-top:12px}
+.feed .coverage{margin:.15rem 0 .8rem;color:var(--muted);font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:9px 14px;text-align:center;border-radius:10px;background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.badge{display:inline-block;margin-left:.4rem;padding:0 .5rem;border:1px solid currentColor;border-radius:999px;font-size:.75rem;font-weight:600;vertical-align:middle}
+details>summary{padding:10px 0}
+details.more{margin:.3rem 0 -10px}
+details.more>summary{font-weight:400;font-size:.9rem;color:var(--muted)}
+.alt{display:flex;flex-wrap:wrap;gap:0 1.1rem;margin:0;font-size:.95rem}
+.alt a,.alt button,a.dl{display:inline-flex;align-items:center;min-height:44px}
+button.link{border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.status{display:block;min-height:1.2em;font-size:.9rem;font-weight:600}
+[data-platform="android"] .for-apple,[data-platform="apple"] .for-google{display:none}
+ul.how{margin:.2rem 0 .6rem;padding-left:1.2rem}
+.how li{margin:.35rem 0}
+button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.btn:focus-visible{outline-color:var(--fg)}
+code{display:block;margin:.2rem 0 14px;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:.85rem;word-break:break-all}
+ul.matches{list-style:none;margin:0;padding:0}
+.matches li{padding:10px 0;border-bottom:1px solid var(--line)}
+.when{font-weight:600}
+.teams{font-size:1.05rem}
+.meta,.muted{color:var(--muted);font-size:.9rem}
+.warn{margin:1rem 0;padding:10px 12px;border:1px solid var(--warn);border-radius:10px;color:var(--warn);font-weight:600}
+.feed ul.matches{margin:0 0 .9rem}
+.feed .matches li:first-child{padding-top:0}
+nav{margin:0 0 .8rem;font-size:.9rem}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:600px){
+main,footer{padding:18px 16px 0}
+footer{padding-bottom:32px}
+nav{margin:-10px 0 0}
+h1{font-size:1.55rem;line-height:1.25}
+h2{margin:1.6rem 0 .5rem}
+.feed{padding:14px}
+.actions{display:grid;grid-template-columns:1fr;gap:8px}
+.actions.kinds{grid-template-columns:repeat(3,1fr)}
+.kinds .btn{padding:9px 4px;font-size:.92rem}
+.matches li{padding:12px 0}
+}
+:root{--btn-bg:#A90432;--btn-fg:#FFFFFF;--accent-2:#FDB912}
+@media (prefers-color-scheme:dark){:root{--btn-bg:#FDB912;--btn-fg:#4A0016}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">← Tüm takımlar</a></nav>
+<h1>Galatasaray Maç Takvimi</h1>
+<p class="subtitle">Resmî olmayan taraftar takvimi</p>
+<p>Erkek A takım futbol ve basketbol maçları. Takvim günde dört kez otomatik güncellenir; bir kez abone olmanız yeterli.</p>
+<p id="stale" class="warn" role="alert" hidden></p>
+<h2>Takvime abone ol</h2>
+<p class="pick">Yalnızca birini seçin; "Tüm maçlar" futbol ve basketbolu birlikte içerir.</p>
+<section class="feed" id="all"><h3>Tüm maçlar <span class="badge">Önerilen</span></h3><p class="coverage">Futbol: Süper Lig, Türkiye Kupası, Süper Kupa ve UEFA kupaları. Basketbol: Süper Lig ve kupalar; FIBA Avrupa maçları bu takvimde yok.</p><div class="actions"><a class="btn for-apple" data-feed="galatasaray-all.ics" href="galatasaray-all.ics">Apple Takvim'e ekle</a><a class="btn for-google" data-google="galatasaray-all.ics" href="galatasaray-all.ics" target="_blank" rel="noopener noreferrer">Google Takvim'e ekle</a></div><details class="more"><summary>Diğer takvimler ve bağlantı</summary><p class="alt"><a data-google="galatasaray-all.ics" href="galatasaray-all.ics" target="_blank" rel="noopener noreferrer" aria-label="Google Takvim'e ekle">Google</a> <a data-feed="galatasaray-all.ics" href="galatasaray-all.ics" aria-label="Apple Takvim'e ekle">Apple</a> <a data-outlook="galatasaray-all.ics" data-name="Galatasaray Tüm Maçlar" href="galatasaray-all.ics" target="_blank" rel="noopener noreferrer" aria-label="Outlook'a ekle">Outlook</a> <button type="button" class="link" data-copy="galatasaray-all.ics" data-status="copied-all">Bağlantıyı kopyala</button> <a class="dl" href="galatasaray-all.ics" download>.ics indir</a></p><span class="status" id="copied-all" role="status" aria-live="polite"></span><code data-url="galatasaray-all.ics">galatasaray-all.ics</code></details></section>
+<section class="feed" id="football"><h3>Futbol</h3><p class="coverage">Futbol: Süper Lig, Türkiye Kupası, Süper Kupa ve UEFA kupaları.</p><div class="actions"><a class="btn for-apple" data-feed="galatasaray-football.ics" href="galatasaray-football.ics">Apple Takvim'e ekle</a><a class="btn for-google" data-google="galatasaray-football.ics" href="galatasaray-football.ics" target="_blank" rel="noopener noreferrer">Google Takvim'e ekle</a></div><details class="more"><summary>Diğer takvimler ve bağlantı</summary><p class="alt"><a data-google="galatasaray-football.ics" href="galatasaray-football.ics" target="_blank" rel="noopener noreferrer" aria-label="Google Takvim'e ekle">Google</a> <a data-feed="galatasaray-football.ics" href="galatasaray-football.ics" aria-label="Apple Takvim'e ekle">Apple</a> <a data-outlook="galatasaray-football.ics" data-name="Galatasaray Futbol Maçları" href="galatasaray-football.ics" target="_blank" rel="noopener noreferrer" aria-label="Outlook'a ekle">Outlook</a> <button type="button" class="link" data-copy="galatasaray-football.ics" data-status="copied-football">Bağlantıyı kopyala</button> <a class="dl" href="galatasaray-football.ics" download>.ics indir</a></p><span class="status" id="copied-football" role="status" aria-live="polite"></span><code data-url="galatasaray-football.ics">galatasaray-football.ics</code></details></section>
+<section class="feed" id="basketball"><h3>Basketbol</h3><p class="coverage">Basketbol: Süper Lig ve kupalar; FIBA Avrupa maçları bu takvimde yok.</p><div class="actions"><a class="btn for-apple" data-feed="galatasaray-basketball.ics" href="galatasaray-basketball.ics">Apple Takvim'e ekle</a><a class="btn for-google" data-google="galatasaray-basketball.ics" href="galatasaray-basketball.ics" target="_blank" rel="noopener noreferrer">Google Takvim'e ekle</a></div><details class="more"><summary>Diğer takvimler ve bağlantı</summary><p class="alt"><a data-google="galatasaray-basketball.ics" href="galatasaray-basketball.ics" target="_blank" rel="noopener noreferrer" aria-label="Google Takvim'e ekle">Google</a> <a data-feed="galatasaray-basketball.ics" href="galatasaray-basketball.ics" aria-label="Apple Takvim'e ekle">Apple</a> <a data-outlook="galatasaray-basketball.ics" data-name="Galatasaray Basketbol Maçları" href="galatasaray-basketball.ics" target="_blank" rel="noopener noreferrer" aria-label="Outlook'a ekle">Outlook</a> <button type="button" class="link" data-copy="galatasaray-basketball.ics" data-status="copied-basketball">Bağlantıyı kopyala</button> <a class="dl" href="galatasaray-basketball.ics" download>.ics indir</a></p><span class="status" id="copied-basketball" role="status" aria-live="polite"></span><code data-url="galatasaray-basketball.ics">galatasaray-basketball.ics</code></details></section>
+<details class="howto" id="nasil">
+<summary>Nasıl abone olunur?</summary>
+<ul class="how muted">
+<li class="for-apple"><strong>iPhone, iPad, Mac:</strong> "Apple Takvim'e ekle" düğmesi takvimi doğrudan Apple Takvim'e ekler.</li>
+<li class="for-google"><strong>Android:</strong> Düğme Google Takvim'i tarayıcıda açar, "Ekle"ye dokunun. Sayfa açılmazsa tarayıcı menüsünden "Masaüstü sitesi"ni seçin. Maçlar telefonda görünmüyorsa Google Takvim uygulamasında Ayarlar &gt; takvim adı &gt; "Senkronize et"i açın. Google saat değişikliklerini birkaç saat gecikmeyle gösterebilir.</li>
+<li><strong>Outlook:</strong> Kartın altındaki "Diğer takvimler ve bağlantı" bölümünü açın. "Outlook" kişisel Outlook.com hesapları içindir. İş veya okul hesabında outlook.office.com/calendar/0/addfromweb?url=… adresini kullanın ya da kopyaladığınız bağlantıyı Outlook'ta "Takvim ekle" bölümünde web'den abone olma seçeneğine yapıştırın.</li>
+<li><strong>Diğer takvimler:</strong> Aynı bölümde "Bağlantıyı kopyala" ile adresi alın ve takviminizin "URL ile takvim ekle" seçeneğine yapıştırın.</li>
+<li><strong>Bildirim almak için:</strong> iPhone'da Ayarlar &gt; Takvim &gt; Varsayılan Uyarı Saatleri, Google Takvim'de takvim ayarlarından "Etkinlik bildirimleri"ni ayarlayın.</li>
+<li><strong>.ics indir:</strong> maçları yalnızca bir kez ekler, sonradan güncellenmez.</li>
+</ul>
+</details>
+<h2>Sıradaki maçlar</h2>
+<p class="muted">Saatler Türkiye saatidir (TSİ).</p>
+<ul class="matches">
+<li><div class="when">2 Ocak Cumartesi · 15:30</div><div class="teams"><span aria-hidden="true">🏀</span> Fenerbahçe - Galatasaray</div><div class="meta">Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 14. Hafta · Ülker Spor ve Etkinlik Salonu, İstanbul</div></li>
+<li><div class="when">4 Ocak Pazartesi · 20:30</div><div class="teams"><span aria-hidden="true">⚽</span> Galatasaray - Tümosan Konyaspor</div><div class="meta">Futbol · Süper Kupa · Yarı Final · Yeni Adana Stadyumu, Adana</div></li>
+<li><div class="when">10 Ocak Pazar · 18:00</div><div class="teams"><span aria-hidden="true">🏀</span> Bahçeşehir Koleji - Galatasaray</div><div class="meta">Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 15. Hafta · Sinan Erdem Spor Salonu, İstanbul</div></li>
+<li><div class="when">12 Ocak Salı · 20:30</div><div class="teams"><span aria-hidden="true">⚽</span> Gaziantep FK - Galatasaray</div><div class="meta">Futbol · Ziraat Türkiye Kupası · Son 16 Turu · Gaziantep Stadyumu, Gaziantep</div></li>
+<li><div class="when">15 Ocak Cuma · 20:00</div><div class="teams"><span aria-hidden="true">⚽</span> Gaziantep FK - Galatasaray</div><div class="meta">Futbol · Trendyol Süper Lig · 17. Hafta · Gaziantep Stadyumu, Gaziantep</div></li>
+<li><div class="when">16 Ocak Cumartesi · gün ve saat kesinleşmedi</div><div class="teams"><span aria-hidden="true">🏀</span> Glint Çayırova Belediyesi - Galatasaray</div><div class="meta">Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 16. Hafta · Çayırova Belediyesi Spor Kompleksi, Kocaeli</div></li>
+<li><div class="when">19 Ocak Salı · 20:45</div><div class="teams"><span aria-hidden="true">⚽</span> Galatasaray - Feyenoord</div><div class="meta">Futbol · UEFA Şampiyonlar Ligi · Lig Aşaması 7. Hafta · Ali Sami Yen Spor Kompleksi Rams Park, İstanbul</div></li>
+<li><div class="when">23 Ocak Cumartesi · gün ve saat kesinleşmedi</div><div class="teams"><span aria-hidden="true">🏀</span> Galatasaray - Karşıyaka</div><div class="meta">Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 17. Hafta · Sinan Erdem Spor Salonu, İstanbul</div></li>
+<li><div class="when">23 Ocak Cumartesi · 16:00</div><div class="teams"><span aria-hidden="true">⚽</span> Arca Çorum FK - Galatasaray</div><div class="meta">Futbol · Trendyol Süper Lig · 18. Hafta · Çorum Şehir Stadyumu, Çorum</div></li>
+<li><div class="when">27 Ocak Çarşamba · 23:00</div><div class="teams"><span aria-hidden="true">⚽</span> Paris Saint-Germain - Galatasaray</div><div class="meta">Futbol · UEFA Şampiyonlar Ligi · Lig Aşaması 8. Hafta · Parc des Princes, Paris</div></li>
+</ul>
+<p class="muted">Günü ve saati henüz kesinleşmeyen maçlar takviminizde tahmini bir günde "tüm gün" olarak görünür; kesinleşince kendiliğinden güncellenir.</p>
+<div class="muted" id="stale-sources"><p>Kaynağı okunamadığı için yenilenemeyen maçlar (yeni maç, saat ve sonuçlar eksik olabilir):</p>
+<ul>
+<li data-stale="Basketbol kupaları" data-since="2026-12-15">Basketbol kupaları: 15 Aralık 2026 tarihinden beri</li>
+</ul></div>
+</main>
+<footer>
+<p class="muted">Son kontrol: <span id="checked">yükleniyor…</span></p>
+<p class="muted">Kaynaklar: TFF, UEFA, TBF ve beIN SPORTS. <a id="repo" href="https://github.com/trkenankement/tribun-takvimi" rel="noopener noreferrer">Kaynak kod (GitHub)</a></p>
+<p class="muted" id="unofficial">Bu site bağımsız bir taraftar projesidir; Galatasaray, TFF, UEFA, TBF ve beIN SPORTS ile resmî bir bağlantısı yoktur.</p>
+</footer>
+<script>
+const ua = navigator.userAgent;
+const platform = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'apple'
+  : /Android/.test(ua) ? 'android' : 'other';
+document.documentElement.dataset.platform = platform;
+if (platform === 'android') document.getElementById('nasil').open = true; // Android'de ek adımlar gerekir
+for (const a of document.querySelectorAll('[data-feed]')) {
+  const url = new URL(a.dataset.feed, location.href);
+  a.href = 'webcal://' + url.host + url.pathname;
+}
+for (const a of document.querySelectorAll('[data-google]')) {
+  const url = new URL(a.dataset.google, location.href);
+  a.href = 'https://calendar.google.com/calendar/r?cid=webcal://' + url.host + url.pathname;
+}
+for (const a of document.querySelectorAll('[data-outlook]')) {
+  const url = new URL(a.dataset.outlook, location.href);
+  a.href = 'https://outlook.live.com/calendar/0/addfromweb?url=' + encodeURIComponent(url.href) +
+    '&name=' + encodeURIComponent(a.dataset.name);
+}
+for (const c of document.querySelectorAll('[data-url]')) {
+  c.textContent = new URL(c.dataset.url, location.href).href;
+}
+const checked = document.getElementById('checked');
+fetch('last_check.txt', { cache: 'no-store' })
+  .then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
+  .then(text => {
+    const when = new Date(text.trim()); // ISO 8601, saat farkı dosyada yazılı
+    if (Number.isNaN(when.getTime())) { checked.textContent = text.trim(); return; }
+    checked.textContent = when.toLocaleString('tr-TR', {
+      timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+    }) + ' (TS\u0130)';
+    const hours = (Date.now() - when.getTime()) / 36e5;
+    if (hours > 36) {
+      const warn = document.getElementById('stale');
+      warn.textContent = '\u26a0 Son kontrol ' + Math.floor(hours / 24) + ' g\u00fcn \u00f6nce yap\u0131ld\u0131; ' +
+        'otomatik g\u00fcncelleme \u00e7al\u0131\u015fm\u0131yor olabilir, takvim g\u00fcncel olmayabilir.';
+      warn.hidden = false;
+    }
+  })
+  .catch(() => { checked.textContent = 'bilinmiyor'; });
+// Kopyalama sonucu düğmenin yanındaki aria-live öğesinde duyurulur.
+const copyText = (text, status, failure) => {
+  status.textContent = '';
+  return Promise.resolve()
+    .then(() => navigator.clipboard.writeText(text))
+    .then(() => { status.textContent = 'Kopyaland\u0131'; }, () => { status.textContent = failure; });
+};
+for (const b of document.querySelectorAll('[data-copy]')) {
+  b.addEventListener('click', () => copyText(new URL(b.dataset.copy, location.href).href,
+    document.getElementById(b.dataset.status), 'Kopyalanamad\u0131; ba\u011flant\u0131y\u0131 a\u015fa\u011f\u0131dan se\u00e7ip kopyalay\u0131n'));
+}
+</script>
+</body>
+</html>
