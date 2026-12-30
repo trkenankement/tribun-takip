@@ -202,7 +202,7 @@ def test_page_says_it_is_an_unofficial_fan_project(club):
 
 
 def test_every_page_links_to_the_source_repository():
-    link = 'href="https://github.com/trkenankement/tribun-takvimi" rel="noopener noreferrer">Kaynak kod (GitHub)</a>'
+    link = 'href="https://github.com/trkenankement/tribun-takip" rel="noopener noreferrer">Kaynak kod (GitHub)</a>'
     assert link in render_index([], NOW, BESIKTAS) and link in render_home({}, NOW)
 
 

@@ -17,7 +17,7 @@ from .models import MATCH_DURATION, SPORT_LABELS, TURKEY_TZ, Match
 
 UPCOMING_LIMIT = 10
 HOME_UPCOMING_LIMIT = 2  # ana sayfada kulüp başına
-REPO_URL = "https://github.com/trkenankement/tribun-takvimi"
+REPO_URL = "https://github.com/trkenankement/tribun-takip"
 STALE_AFTER_HOURS = 36  # son kontrol bundan eskiyse sayfa "güncel olmayabilir" uyarısı gösterir
 WEEKDAYS = ("Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar")
 MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
@@ -360,7 +360,7 @@ def render_index(
 """
 
 
-HOME_TITLE = "Tribün Takvimi"
+HOME_TITLE = "Tribün Takip"
 
 
 def home_style() -> str:

@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tribun-takvimi"
+name = "tribun-takip"
 version = "1.0.0"
 description = "Beşiktaş, Fenerbahçe ve Galatasaray erkek futbol ve basketbol maçlarını ICS takvim akışlarına dönüştürür."
 readme = "README.md"
@@ -26,8 +26,8 @@ lint = [
 ]
 
 [project.urls]
-Homepage = "https://trkenankement.github.io/tribun-takvimi/"
-Repository = "https://github.com/trkenankement/tribun-takvimi"
+Homepage = "https://trkenankement.github.io/tribun-takip/"
+Repository = "https://github.com/trkenankement/tribun-takip"
 
 [tool.setuptools.packages.find]
 where = ["src"]

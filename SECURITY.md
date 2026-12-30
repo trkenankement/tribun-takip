@@ -4,7 +4,7 @@
 
 Bir güvenlik sorunu fark ederseniz lütfen herkese açık bir issue **açmayın**. Bunun yerine GitHub'ın
 özel bildirim özelliğini kullanın:
-[Güvenlik açığı bildir](https://github.com/trkenankement/tribun-takvimi/security/advisories/new)
+[Güvenlik açığı bildir](https://github.com/trkenankement/tribun-takip/security/advisories/new)
 (depo sayfasında **Security → Report a vulnerability**).
 
 Bildirimlere en kısa sürede yanıt verilmeye çalışılır.

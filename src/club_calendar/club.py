@@ -14,7 +14,7 @@ from .names import VENUE_ALIASES, display_name, fan_name, fold, venue_index
 from .names import canonical_venue as _canonical_venue
 
 _HEX_COLOUR = re.compile(r"#[0-9A-F]{6}")
-SITE_URL = "https://trkenankement.github.io/tribun-takvimi/"  # ana sayfa; kulüp sayfaları altındaki klasörlerdedir
+SITE_URL = "https://trkenankement.github.io/tribun-takip/"  # ana sayfa; kulüp sayfaları altındaki klasörlerdedir
 
 
 @dataclass(frozen=True)

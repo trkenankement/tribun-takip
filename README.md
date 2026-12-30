@@ -1,12 +1,14 @@
 <div align="center">
 
-<a href="https://trkenankement.github.io/tribun-takvimi/"><img src=".github/banner.png" alt="Tribün Takvimi: Beşiktaş, Fenerbahçe ve Galatasaray maç takvimleri" width="100%"></a>
+<a href="https://trkenankement.github.io/tribun-takip/"><img src=".github/banner.png" alt="Tribün Takip: Beşiktaş, Fenerbahçe ve Galatasaray maç takvimleri" width="100%"></a>
 
 **Takımınızın maçları telefonunuzdaki takvimde, her gün kendiliğinden güncel.**
 
-[Web sitesi](https://trkenankement.github.io/tribun-takvimi/) · [Nasıl abone olunur?](#nasıl-abone-olunur) · [Kapsam](#kapsam) · [Sık sorulanlar](#sık-sorulanlar)
+> Abonelik bağlantıları, GitHub Pages yayını etkinleştirildiğinde kullanılabilir.
 
-[![Update calendars](https://github.com/trkenankement/tribun-takvimi/actions/workflows/update-calendars.yml/badge.svg)](https://github.com/trkenankement/tribun-takvimi/actions/workflows/update-calendars.yml)
+[Web sitesi](https://trkenankement.github.io/tribun-takip/) · [Nasıl abone olunur?](#nasıl-abone-olunur) · [Kapsam](#kapsam) · [Sık sorulanlar](#sık-sorulanlar)
+
+[![Update calendars](https://github.com/trkenankement/tribun-takip/actions/workflows/update-calendars.yml/badge.svg)](https://github.com/trkenankement/tribun-takip/actions/workflows/update-calendars.yml)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue.svg)](LICENSE)
 
 </div>
@@ -17,23 +19,23 @@
 
 <table>
 <tr><th>📅 Tüm maçlar</th><th>⚽ Futbol</th><th>🏀 Basketbol</th></tr>
-<tr><th colspan="3" align="center">⚫⚪ <a href="https://trkenankement.github.io/tribun-takvimi/besiktas/">Beşiktaş</a></th></tr>
+<tr><th colspan="3" align="center">⚫⚪ <a href="https://trkenankement.github.io/tribun-takip/besiktas/">Beşiktaş</a></th></tr>
 <tr>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takvimi/besiktas/#all"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Beşiktaş Tüm maçlar: abone ol" height="26"></a></td>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takvimi/besiktas/#football"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Beşiktaş Futbol: abone ol" height="26"></a></td>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takvimi/besiktas/#basketball"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Beşiktaş Basketbol: abone ol" height="26"></a></td>
+<td align="center"><a href="https://trkenankement.github.io/tribun-takip/besiktas/#all"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Beşiktaş Tüm maçlar: abone ol" height="26"></a></td>
+<td align="center"><a href="https://trkenankement.github.io/tribun-takip/besiktas/#football"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Beşiktaş Futbol: abone ol" height="26"></a></td>
+<td align="center"><a href="https://trkenankement.github.io/tribun-takip/besiktas/#basketball"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Beşiktaş Basketbol: abone ol" height="26"></a></td>
 </tr>
-<tr><th colspan="3" align="center">🟡🔵 <a href="https://trkenankement.github.io/tribun-takvimi/fenerbahce/">Fenerbahçe</a></th></tr>
+<tr><th colspan="3" align="center">🟡🔵 <a href="https://trkenankement.github.io/tribun-takip/fenerbahce/">Fenerbahçe</a></th></tr>
 <tr>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takvimi/fenerbahce/#all"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Fenerbahçe Tüm maçlar: abone ol" height="26"></a></td>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takvimi/fenerbahce/#football"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Fenerbahçe Futbol: abone ol" height="26"></a></td>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takvimi/fenerbahce/#basketball"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Fenerbahçe Basketbol: abone ol" height="26"></a></td>
+<td align="center"><a href="https://trkenankement.github.io/tribun-takip/fenerbahce/#all"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Fenerbahçe Tüm maçlar: abone ol" height="26"></a></td>
+<td align="center"><a href="https://trkenankement.github.io/tribun-takip/fenerbahce/#football"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Fenerbahçe Futbol: abone ol" height="26"></a></td>
+<td align="center"><a href="https://trkenankement.github.io/tribun-takip/fenerbahce/#basketball"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Fenerbahçe Basketbol: abone ol" height="26"></a></td>
 </tr>
-<tr><th colspan="3" align="center">🟡🔴 <a href="https://trkenankement.github.io/tribun-takvimi/galatasaray/">Galatasaray</a></th></tr>
+<tr><th colspan="3" align="center">🟡🔴 <a href="https://trkenankement.github.io/tribun-takip/galatasaray/">Galatasaray</a></th></tr>
 <tr>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takvimi/galatasaray/#all"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Galatasaray Tüm maçlar: abone ol" height="26"></a></td>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takvimi/galatasaray/#football"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Galatasaray Futbol: abone ol" height="26"></a></td>
-<td align="center"><a href="https://trkenankement.github.io/tribun-takvimi/galatasaray/#basketball"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Galatasaray Basketbol: abone ol" height="26"></a></td>
+<td align="center"><a href="https://trkenankement.github.io/tribun-takip/galatasaray/#all"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Galatasaray Tüm maçlar: abone ol" height="26"></a></td>
+<td align="center"><a href="https://trkenankement.github.io/tribun-takip/galatasaray/#football"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Galatasaray Futbol: abone ol" height="26"></a></td>
+<td align="center"><a href="https://trkenankement.github.io/tribun-takip/galatasaray/#basketball"><img src="https://img.shields.io/badge/Abone%20ol-2ea44f?style=flat-square" alt="Galatasaray Basketbol: abone ol" height="26"></a></td>
 </tr>
 </table>
 
@@ -55,21 +57,21 @@ Bir kez abone olmanız yeterli. Yeni maçlar, saat değişiklikleri ve sonuçlar
 
 **Beşiktaş**
 
-- Tüm maçlar: `https://trkenankement.github.io/tribun-takvimi/besiktas/besiktas-all.ics`
-- Futbol: `https://trkenankement.github.io/tribun-takvimi/besiktas/besiktas-football.ics`
-- Basketbol: `https://trkenankement.github.io/tribun-takvimi/besiktas/besiktas-basketball.ics`
+- Tüm maçlar: `https://trkenankement.github.io/tribun-takip/besiktas/besiktas-all.ics`
+- Futbol: `https://trkenankement.github.io/tribun-takip/besiktas/besiktas-football.ics`
+- Basketbol: `https://trkenankement.github.io/tribun-takip/besiktas/besiktas-basketball.ics`
 
 **Fenerbahçe**
 
-- Tüm maçlar: `https://trkenankement.github.io/tribun-takvimi/fenerbahce/fenerbahce-all.ics`
-- Futbol: `https://trkenankement.github.io/tribun-takvimi/fenerbahce/fenerbahce-football.ics`
-- Basketbol: `https://trkenankement.github.io/tribun-takvimi/fenerbahce/fenerbahce-basketball.ics`
+- Tüm maçlar: `https://trkenankement.github.io/tribun-takip/fenerbahce/fenerbahce-all.ics`
+- Futbol: `https://trkenankement.github.io/tribun-takip/fenerbahce/fenerbahce-football.ics`
+- Basketbol: `https://trkenankement.github.io/tribun-takip/fenerbahce/fenerbahce-basketball.ics`
 
 **Galatasaray**
 
-- Tüm maçlar: `https://trkenankement.github.io/tribun-takvimi/galatasaray/galatasaray-all.ics`
-- Futbol: `https://trkenankement.github.io/tribun-takvimi/galatasaray/galatasaray-football.ics`
-- Basketbol: `https://trkenankement.github.io/tribun-takvimi/galatasaray/galatasaray-basketball.ics`
+- Tüm maçlar: `https://trkenankement.github.io/tribun-takip/galatasaray/galatasaray-all.ics`
+- Futbol: `https://trkenankement.github.io/tribun-takip/galatasaray/galatasaray-football.ics`
+- Basketbol: `https://trkenankement.github.io/tribun-takip/galatasaray/galatasaray-basketball.ics`
 
 </details>
 
@@ -106,8 +108,8 @@ değişiklik birkaç saat gecikebilir.
 <details>
 <summary><strong>Eski takvim adreslerinden birine aboneyim, ne yapmalıyım?</strong></summary>
 
-Bir şey yapmanız gerekmez. `besiktas-calendar`, `fenerbahce-calendar` ve `galatasaray-calendar` geçen adresler aynı
-maçları göstermeye devam eder.
+Eski bir adrese abone olduysanız, yeni adresin çalıştığını doğrulayana kadar mevcut aboneliği koruyun.
+Yeni abonelik çalıştığında eski aboneliği kaldırarak aynı maçların iki kez görünmesini önleyebilirsiniz.
 
 </details>
 
