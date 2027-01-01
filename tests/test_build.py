@@ -150,15 +150,15 @@ def test_the_same_match_from_two_sources_is_published_once(tmp_path):
     assert len(events_in(tmp_path / "besiktas-football.ics")) == 6
 
 
-def test_github_actions_gets_annotations_and_a_step_summary(tmp_path, capsys, monkeypatch, runner_file):
-    summary = runner_file("GITHUB_STEP_SUMMARY")
+def test_github_actions_gets_annotations_and_a_step_summary(tmp_path, capsys, monkeypatch):
+    summaries = []
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     providers = working_providers() + [provider("bozuk", error=SourceError("erişilemedi"))]
 
-    assert build.run(tmp_path / "docs", BESIKTAS, providers=providers, session=object(), now=NOW) == 1
+    assert build.run(tmp_path / "docs", BESIKTAS, providers=providers, session=object(), now=NOW, summary_sink=summaries.append) == 1
 
     assert "::error::" in capsys.readouterr().out
-    text = summary.read_text(encoding="utf-8")
+    text = summaries[0]
     assert "| futbol | ✅ | 6 |" in text
     assert "| bozuk | ❌ | 0 |" in text
 

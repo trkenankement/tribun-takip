@@ -5,7 +5,7 @@
 - Yıl ve iki basamaklı sıra temelli kararlı sürümleme.
 - Standart hata, özellik ve pull request formları; katkı ve yayın süreçleri.
 - Takvim yayınına müdahale etmeden ayrı, elle başlatılan yazılım sürümü akışı.
-- CI rapor dosyaları yalnızca runner komut dosyalarıyla sınırlandırıldı. Windows kilit dosyasına eksik bağımlılık eklendi.
+- CI raporlama çıktıları doğrudan dosya yazmak yerine yapılandırılmış rapor üzerinden iş akışına aktarılır. Windows kilit dosyasına eksik bağımlılık eklendi.
 - Mevcut dokuz abonelik adresi ve takvim geçmişi korunur.
 
 ## 2026.1
