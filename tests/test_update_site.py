@@ -101,7 +101,7 @@ def club_files(folder, key):
 
 @pytest.mark.parametrize("failing", CLUBS)
 @pytest.mark.parametrize("crash", [False, True])
-def test_a_problem_with_one_club_does_not_stop_the_others(docs, tmp_path, monkeypatch, capsys, live_site, failing, crash):
+def test_a_problem_with_one_club_does_not_stop_the_others(docs, tmp_path, monkeypatch, capsys, live_site, failing, crash, runner_file):
     before = {key: club_files(docs, key) for key in CLUBS}
     changes = {key: matches(club, 7) for key, club in CLUBS.items()}
     run = fake_run(changes, fail=(failing,))
@@ -113,7 +113,7 @@ def test_a_problem_with_one_club_does_not_stop_the_others(docs, tmp_path, monkey
         return run(out, club, **options)
 
     monkeypatch.setattr(update_site, "run", run_or_crash)
-    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "cikti"))
+    output = runner_file("GITHUB_OUTPUT")
 
     assert update(docs, report_path=tmp_path / "rapor.json") == 0
 
@@ -126,7 +126,7 @@ def test_a_problem_with_one_club_does_not_stop_the_others(docs, tmp_path, monkey
     report = json.loads((tmp_path / "rapor.json").read_text(encoding="utf-8"))
     problem = "beklenmeyen hata: RuntimeError: beklenmedik" if crash else "takvim üretilemedi"
     assert report["problems"] == [f"{failing}: {problem}"] and report["failed"] == [failing]
-    assert (tmp_path / "cikti").read_text(encoding="utf-8") == f"failed={failing}\n"
+    assert output.read_text(encoding="utf-8") == f"failed={failing}\n"
     assert f"{CLUBS[failing].name} güncellenmedi" in capsys.readouterr().out
 
 

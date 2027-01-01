@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS_DIR = ROOT / ".github" / "workflows"
 WORKFLOW = WORKFLOWS_DIR / "update-calendars.yml"  # takvimleri üretip yayınlayan iş akışı
 CI_WORKFLOW = WORKFLOWS_DIR / "ci.yml"  # pull request / dal gönderimi denetimi
-ALL_WORKFLOWS = (WORKFLOW, CI_WORKFLOW)
+RELEASE_WORKFLOW = WORKFLOWS_DIR / "release.yml"
+ALL_WORKFLOWS = (WORKFLOW, CI_WORKFLOW, RELEASE_WORKFLOW)
 STAMP = datetime(2026, 9, 20, 12, 0, tzinfo=UTC)
 NOW = datetime(2026, 9, 20, 15, 0, tzinfo=TURKEY_TZ)
 CONTENT_SECURITY_POLICY = content_security_policy(page_style(BESIKTAS))
@@ -246,7 +247,7 @@ def test_checkout_does_not_persist_the_token():
 
 def test_token_is_given_only_to_the_trusted_gh_and_git_steps():
     """Proje kodunu ve paket kurulumunu çalıştıran adımlar belirteci hiç görmez; CI belirteci hiç kullanmaz."""
-    trusted = {WORKFLOW.name: {"Fetch repository stats", "Commit changes"}}
+    trusted = {WORKFLOW.name: {"Fetch repository stats", "Commit changes"}, RELEASE_WORKFLOW.name: {"Publish release"}}
     for path in ALL_WORKFLOWS:
         for step in _steps(_load(path)):
             has_token = "github.token" in str(step.get("env", {})) or "GITHUB_TOKEN" in str(step.get("with", {}))
