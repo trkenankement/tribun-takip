@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - name: Install
+        run: |
+          python -m pip install --require-hashes -r requirements-lock.txt
+          python -m pip install --no-deps --no-build-isolation -e .
+      - name: Verify
+        run: |
+          python -m pytest
+          ruff check src tests scripts tools
+          bandit -r src scripts -q
+          for club in docs/*/; do
+            python scripts/validate_calendars.py "$club" --require-icalendar
+          done
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(sed -nE 's/^version = "([0-9]{4}\.[0-9]{2})"$/\1/p' pyproject.toml)
+          [[ "$version" =~ ^[0-9]{4}\.(0[1-9]|[1-9][0-9])$ ]]
+          grep -Fx "__version__ = \"$version\"" src/club_calendar/__init__.py
+          grep -F "## $version " CHANGELOG.md
+          if git ls-remote --exit-code --refs --tags origin "refs/tags/$version"; then
+            echo "::error::Sürüm etiketi zaten var."
+            exit 1
+          else
+            status=$?
+            [ "$status" -eq 2 ]
+          fi
+          gh release create "$version" --target "$GITHUB_SHA" --title "$version" --notes "Sürüm notları: https://github.com/${GITHUB_REPOSITORY}/blob/$version/CHANGELOG.md" --latest

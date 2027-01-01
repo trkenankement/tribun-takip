@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import shutil
 import sys
 import tempfile
@@ -24,6 +23,7 @@ from club_calendar.http import SourceError, get_html, new_session
 from club_calendar.ics import write_if_changed
 from club_calendar.models import TURKEY_TZ, Match
 from club_calendar.published import read_published_file
+from club_calendar.runner_files import command_file
 from club_calendar.site import render_home
 from scripts.validate_calendars import FEED_KINDS, find_feeds, is_future, parse, validate
 
@@ -110,9 +110,9 @@ def home_matches(docs: Path) -> dict[str, list[Match]]:
 
 def report_failed_clubs(failed: list[str]) -> None:
     """Atlanan kulüpleri iş akışına bildirir; son iş bunları hata olarak gösterir."""
-    path = os.environ.get("GITHUB_OUTPUT")
+    path = command_file("GITHUB_OUTPUT")
     if path:
-        with open(path, "a", encoding="utf-8") as handle:
+        with path.open("a", encoding="utf-8") as handle:
             handle.write(f"failed={', '.join(failed)}\n")
 
 

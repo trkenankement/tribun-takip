@@ -31,15 +31,17 @@ def _lock() -> dict[str, tuple[Version, list[str]]]:
         line = line.strip()
         if not line or line.startswith("#"):
             continue
-        requirement, *options = line.split()
-        match = re.fullmatch(r"([A-Za-z0-9][A-Za-z0-9._-]*)==([^=\s]+)", requirement)
+        requirement_text, *options = re.split(r"\s+--hash=", line)
+        requirement = Requirement(requirement_text)
+        pinned = str(requirement.specifier)
+        match = re.fullmatch(r"==([^=,\s]+)", pinned)
         assert match, f"tam sürüme sabitlenmemiş satır: {line}"
-        name = canonicalize_name(match[1])
+        name = canonicalize_name(requirement.name)
         assert name not in entries, f"iki kez listelenmiş: {name}"
-        hashes = [option.removeprefix("--hash=sha256:") for option in options]
-        assert all(option.startswith("--hash=sha256:") for option in options), line
+        hashes = [option.removeprefix("sha256:") for option in options]
+        assert all(option.startswith("sha256:") for option in options), line
         assert hashes and all(re.fullmatch(r"[0-9a-f]{64}", value) for value in hashes), f"özetsiz: {name}"
-        entries[name] = (Version(match[2]), hashes)
+        entries[name] = (Version(match[1]), hashes)
     return entries
 
 
@@ -91,4 +93,4 @@ def test_installed_locked_packages_need_nothing_outside_the_lock():
 def test_calendar_version_uses_year_and_sequence():
     """Paket ve uygulama aynı YIL.SIRA sürümünü kullanır."""
     assert PYPROJECT["project"]["version"] == __version__
-    assert re.fullmatch(r"20[0-9]{2}\.[1-9][0-9]*", __version__)
+    assert re.fullmatch(r"20[0-9]{2}\.(0[1-9]|[1-9][0-9])", __version__)

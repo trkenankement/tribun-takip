@@ -26,6 +26,7 @@ from .providers._league_history import WEEK_LABEL, league_history
 from .providers.bein import fetch_basketball_league as fetch_backup_basketball_league
 from .providers.bein import fetch_super_lig as fetch_backup_super_lig
 from .published import in_last_season, in_season, read_published_file
+from .runner_files import command_file
 from .stats import load_stars
 
 MIN_MATCHES_PER_SPORT = 5  # bunun altı, kaynakların ciddi biçimde bozulduğu anlamına gelir
@@ -276,7 +277,7 @@ def write_outputs(
 def write_step_summary(
     outcomes: list[Outcome], matches: list[Match], club: Club, warnings: Iterable[str] = (),
 ) -> None:
-    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    path = command_file("GITHUB_STEP_SUMMARY")
     if not path:
         return
     lines = [f"### {club.name} takvimi", "", "| Kaynak | Durum | Maç |", "| --- | --- | ---: |"]
@@ -286,7 +287,7 @@ def write_step_summary(
     football = sum(1 for m in matches if m.sport == FOOTBALL)
     lines += ["", f"Toplam: **{football}** futbol, **{len(matches) - football}** basketbol maçı."]
     lines += [f"- ⚠️ {message}" for message in warnings]
-    with open(path, "a", encoding="utf-8") as handle:
+    with path.open("a", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")
 
 

@@ -39,3 +39,7 @@ Bu proje herkese açık müsabaka verilerini okuyup statik dosyalar (ICS takviml
 
 Bu liste yalnızca depodaki dosyalarla yapılandırılan önlemleri kapsar; gizli anahtar taraması gibi GitHub
 depo ayarları burada listelenmez.
+
+## Sürüm güvenliği
+
+Yazılım sürümleri yalnızca main dalından, Release iş akışıyla elle yayımlanır. Test ve lint işi okuma yetkilidir; yalnızca ayrı yayın işi sürüm oluşturabilir ve kaynak kodu veya paket çalıştırmaz. Otomatik takvim yayınları ve yazılım etiketleri birbirinden ayrıdır.
