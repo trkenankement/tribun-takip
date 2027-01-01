@@ -49,7 +49,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      failed: ${{ steps.update.outputs.failed }}
+      failed: ${{ steps.report.outputs.failed }}
       pages: ${{ steps.stats.outputs.pages }}
 
     steps:
@@ -105,6 +105,17 @@ jobs:
           SCOPE: ${{ inputs.scope || (github.event_name == 'schedule' && endsWith(github.event.schedule, ' 0') && 'full') || 'recent' }}
           CLUB_CALENDAR_ACCEPT_SHRINK: ${{ inputs.accept_shrink && '1' || '' }}
         run: python -m scripts.update_site docs --scope "$SCOPE" --report "$RUNNER_TEMP/comparison.json"
+
+      - name: Report results
+        id: report
+        if: always() && steps.update.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/comparison.json"
+          [ -f "$report" ]
+          failed=$(jq -er '.failed | join(", ")' "$report")
+          printf 'failed=%s\n' "$failed" >> "$GITHUB_OUTPUT"
+          jq -r '.summaries[]' "$report" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload comparison report
         if: always()

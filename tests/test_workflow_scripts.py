@@ -47,7 +47,7 @@ def step_script(name: str) -> str:
 
 def run_bash(code: str, cwd: Path, env: dict[str, str] | None = None):
     return subprocess.run(
-        [BASH, "-c", code], cwd=cwd, env={**os.environ, **(env or {})}, capture_output=True, text=True, encoding="utf-8", check=False
+        [BASH, "-c", code], cwd=cwd, env={**os.environ, "PYTHONUTF8": "1", **(env or {})}, capture_output=True, text=True, encoding="utf-8", check=False
     )
 
 
@@ -212,6 +212,7 @@ def _feed_repo(tmp_path: Path) -> Path:
         (work / "docs" / feed.parent.name).mkdir(parents=True, exist_ok=True)
         shutil.copy(feed, work / "docs" / feed.parent.name)
     subprocess.run(["git", "init", "-q", "-b", "main", str(work)], check=True)
+    git("config", "--local", "core.autocrlf", "false", cwd=work)
     git("add", ".", cwd=work)
     git("-c", "user.name=K", "-c", "user.email=k@example.com", "commit", "-q", "-m", "ilk", cwd=work)
     return work
@@ -354,3 +355,17 @@ def test_unexpected_site_files_block_the_publish(tmp_path, change, message):
     assert "::error::" in result.stdout and message in result.stdout, result.stdout
     for club in ("bir", "iki"):  # hiçbir şey kopyalanmadı
         assert (repo / "docs" / club / f"{club}-all.ics").read_text(encoding="utf-8") == "eski\n"
+
+
+@pytest.mark.skipif(shutil.which("jq") is None, reason="jq gerekir")
+@pytest.mark.parametrize("failed", [[], ["besiktas"], ["fenerbahce", "galatasaray"]])
+def test_report_results_preserves_ci_output_and_summary(tmp_path, failed):
+    report = tmp_path / "comparison.json"
+    report.write_text(json.dumps({"failed": failed, "summaries": ["### Test takvimi"]}), encoding="utf-8")
+    output = tmp_path / "output"
+    summary = tmp_path / "summary"
+    env = {"RUNNER_TEMP": str(tmp_path), "GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary)}
+    result = run_bash(step_script("Report results"), tmp_path, env)
+    assert result.returncode == 0, result.stderr
+    assert output.read_text(encoding="utf-8") == f"failed={', '.join(failed)}\n"
+    assert summary.read_text(encoding="utf-8") == "### Test takvimi\n"

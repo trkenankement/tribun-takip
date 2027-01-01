@@ -48,7 +48,8 @@ def contents(folder):
 
 
 def fake_run(changes=None, fail=()):
-    def run(out, club, *, session, now, recent, stats_file, extras):
+    def run(out, club, *, session, now, recent, stats_file, extras, summary_sink):
+        summary_sink(f"### {club.name} takvimi\n")
         if club.key in fail:
             return 1
         write_outputs(out, (changes or {}).get(club.key) or matches(club), now, club, stats_file)
@@ -75,6 +76,7 @@ def test_every_club_and_the_home_page_are_written(docs, tmp_path, monkeypatch):
         assert len(read_published_file(docs / key / f"{key}-all.ics", club)) == (14 if key == "galatasaray" else 12)
     report = json.loads((tmp_path / "rapor.json").read_text(encoding="utf-8"))
     assert report["problems"] == [] and report["clubs"]["galatasaray"]["all"]["added"] == 2
+    assert len(report["summaries"]) == 3
 
 
 def test_unchanged_fixtures_leave_the_feeds_byte_for_byte_the_same(docs, monkeypatch):
@@ -101,7 +103,7 @@ def club_files(folder, key):
 
 @pytest.mark.parametrize("failing", CLUBS)
 @pytest.mark.parametrize("crash", [False, True])
-def test_a_problem_with_one_club_does_not_stop_the_others(docs, tmp_path, monkeypatch, capsys, live_site, failing, crash, runner_file):
+def test_a_problem_with_one_club_does_not_stop_the_others(docs, tmp_path, monkeypatch, capsys, live_site, failing, crash):
     before = {key: club_files(docs, key) for key in CLUBS}
     changes = {key: matches(club, 7) for key, club in CLUBS.items()}
     run = fake_run(changes, fail=(failing,))
@@ -113,7 +115,6 @@ def test_a_problem_with_one_club_does_not_stop_the_others(docs, tmp_path, monkey
         return run(out, club, **options)
 
     monkeypatch.setattr(update_site, "run", run_or_crash)
-    output = runner_file("GITHUB_OUTPUT")
 
     assert update(docs, report_path=tmp_path / "rapor.json") == 0
 
@@ -126,7 +127,7 @@ def test_a_problem_with_one_club_does_not_stop_the_others(docs, tmp_path, monkey
     report = json.loads((tmp_path / "rapor.json").read_text(encoding="utf-8"))
     problem = "beklenmeyen hata: RuntimeError: beklenmedik" if crash else "takvim üretilemedi"
     assert report["problems"] == [f"{failing}: {problem}"] and report["failed"] == [failing]
-    assert output.read_text(encoding="utf-8") == f"failed={failing}\n"
+    assert len(report["summaries"]) == (2 if crash else 3)
     assert f"{CLUBS[failing].name} güncellenmedi" in capsys.readouterr().out
 
 

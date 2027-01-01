@@ -5,7 +5,7 @@ from __future__ import annotations
 import itertools
 import os
 import time
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 from functools import partial
@@ -26,7 +26,6 @@ from .providers._league_history import WEEK_LABEL, league_history
 from .providers.bein import fetch_basketball_league as fetch_backup_basketball_league
 from .providers.bein import fetch_super_lig as fetch_backup_super_lig
 from .published import in_last_season, in_season, read_published_file
-from .runner_files import command_file
 from .stats import load_stars
 
 MIN_MATCHES_PER_SPORT = 5  # bunun altı, kaynakların ciddi biçimde bozulduğu anlamına gelir
@@ -274,12 +273,9 @@ def write_outputs(
     return changed
 
 
-def write_step_summary(
+def render_step_summary(
     outcomes: list[Outcome], matches: list[Match], club: Club, warnings: Iterable[str] = (),
-) -> None:
-    path = command_file("GITHUB_STEP_SUMMARY")
-    if not path:
-        return
+) -> str:
     lines = [f"### {club.name} takvimi", "", "| Kaynak | Durum | Maç |", "| --- | --- | ---: |"]
     for outcome in outcomes:
         status = "✅" if outcome.error is None else ("❌" if outcome.stops_publication else "⚠️")
@@ -287,8 +283,7 @@ def write_step_summary(
     football = sum(1 for m in matches if m.sport == FOOTBALL)
     lines += ["", f"Toplam: **{football}** futbol, **{len(matches) - football}** basketbol maçı."]
     lines += [f"- ⚠️ {message}" for message in warnings]
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write("\n".join(lines) + "\n")
+    return "\n".join(lines) + "\n"
 
 
 def run(
@@ -301,6 +296,7 @@ def run(
     recent: bool = False,
     stats_file: Path | None = None,  # bütün kulüpler için ortak depo istatistikleri
     extras: Sequence[Match] = (),  # elle eklenen maçlar (ek-maclar.json)
+    summary_sink: Callable[[str], None] | None = None,
 ) -> int:
     use_default_sources = providers is None
     providers = providers_for(club) if providers is None else providers
@@ -386,7 +382,8 @@ def run(
     warnings = name_warnings(matches, club)
     for message in warnings:
         warn(message)
-    write_step_summary(outcomes, matches, club, warnings)
+    if summary_sink is not None:
+        summary_sink(render_step_summary(outcomes, matches, club, warnings))
 
     if errors:
         for message in errors:

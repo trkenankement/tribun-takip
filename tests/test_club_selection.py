@@ -41,8 +41,7 @@ def test_unknown_spelling_with_the_clubs_name_is_reported_once(capsys, monkeypat
     assert capsys.readouterr().out == ""
 
 
-def test_build_warns_when_the_clubs_own_side_is_not_canonical(tmp_path, monkeypatch, capsys, runner_file):
-    summary = runner_file("GITHUB_STEP_SUMMARY")
+def test_build_warns_when_the_clubs_own_side_is_not_canonical(tmp_path, monkeypatch, capsys):
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     match = Match(
         source="euroleague", source_id="E1", sport=BASKETBALL, competition="EuroLeague", round_label="",
@@ -50,8 +49,7 @@ def test_build_warns_when_the_clubs_own_side_is_not_canonical(tmp_path, monkeypa
     )
     warnings = build.name_warnings([match], BESIKTAS)
     assert len(warnings) == 1 and "Beşiktaş Yeni - Real Madrid" in warnings[0]
-    build.write_step_summary([], [match], BESIKTAS, warnings)
-    assert "TEAM_ALIASES" in summary.read_text(encoding="utf-8")
+    assert "TEAM_ALIASES" in build.render_step_summary([], [match], BESIKTAS, warnings)
     assert build.name_warnings([match.__class__(**{**match.__dict__, "home": "Beşiktaş"})], BESIKTAS) == []
 
 

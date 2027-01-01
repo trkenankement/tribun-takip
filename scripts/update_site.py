@@ -23,7 +23,6 @@ from club_calendar.http import SourceError, get_html, new_session
 from club_calendar.ics import write_if_changed
 from club_calendar.models import TURKEY_TZ, Match
 from club_calendar.published import read_published_file
-from club_calendar.runner_files import command_file
 from club_calendar.site import render_home
 from scripts.validate_calendars import FEED_KINDS, find_feeds, is_future, parse, validate
 
@@ -66,14 +65,14 @@ def removed_upcoming(club: Club, previous: Path, candidate: Path, now: datetime)
 
 def update_club(
     club: Club, before: Path, candidate: Path, *, session, now: datetime, recent: bool, stats_file: Path,
-    require_icalendar: bool, extra: list[Match],
+    require_icalendar: bool, extra: list[Match], summaries: list[str],
 ) -> tuple[dict[str, dict[str, int]] | None, list[str]]:
     """Kulübün yeni sürümünü `candidate` klasöründe üretir; yayındaki sürümle farkını ve varsa sorunları döndürür."""
     problems = validate(before, now=now, require_icalendar=require_icalendar)
     if problems:
         return None, [f"yayındaki takvim: {problem}" for problem in problems]
     shutil.copytree(before, candidate)
-    if run(candidate, club, session=session, now=now, recent=recent, stats_file=stats_file, extras=extra):
+    if run(candidate, club, session=session, now=now, recent=recent, stats_file=stats_file, extras=extra, summary_sink=summaries.append):
         return None, ["takvim üretilemedi"]
     problems = validate(candidate, before, now=now, require_icalendar=require_icalendar)
     if problems:
@@ -108,14 +107,6 @@ def home_matches(docs: Path) -> dict[str, list[Match]]:
     return matches
 
 
-def report_failed_clubs(failed: list[str]) -> None:
-    """Atlanan kulüpleri iş akışına bildirir; son iş bunları hata olarak gösterir."""
-    path = command_file("GITHUB_OUTPUT")
-    if path:
-        with path.open("a", encoding="utf-8") as handle:
-            handle.write(f"failed={', '.join(failed)}\n")
-
-
 def update(docs: Path, *, recent: bool, report_path: Path | None = None, require_icalendar: bool = True) -> int:
     now = datetime.now(TURKEY_TZ)
     try:
@@ -126,12 +117,13 @@ def update(docs: Path, *, recent: bool, report_path: Path | None = None, require
     problems: list[str] = []
     failed: list[str] = []
     clubs = {}
+    summaries: list[str] = []
     with tempfile.TemporaryDirectory(prefix="site-") as workspace, new_session() as session:
         for key, club in CLUBS.items():
             try:
                 comparison, club_problems = update_club(
                     club, docs / key, Path(workspace) / key, session=session, now=now, recent=recent,
-                    stats_file=docs / "stats.json", require_icalendar=require_icalendar, extra=extra,
+                    stats_file=docs / "stats.json", require_icalendar=require_icalendar, extra=extra, summaries=summaries,
                 )
             except Exception as exc:  # noqa: BLE001 - bir kulübün hatası diğerlerini durdurmaz
                 comparison, club_problems = None, [f"beklenmeyen hata: {type(exc).__name__}: {exc}"]
@@ -148,6 +140,7 @@ def update(docs: Path, *, recent: bool, report_path: Path | None = None, require
             "clubs": clubs,
             "failed": failed,
             "problems": problems,
+            "summaries": summaries,
         }
         summary = json.dumps(report, ensure_ascii=False, indent=2)
         if report_path is not None:
@@ -165,7 +158,6 @@ def update(docs: Path, *, recent: bool, report_path: Path | None = None, require
                 continue
             for name in output_names(key):
                 shutil.copyfile(Path(workspace) / key / name, docs / key / name)
-    report_failed_clubs(failed)
     write_if_changed(docs / "index.html", render_home(home_matches(docs), now))
     return 0
 
